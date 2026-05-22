@@ -1,0 +1,412 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+
+    /* Fuente principal */
+    font-family: Arial, sans-serif;
+
+    /* Color general del texto */
+    color: rgb(239, 241, 239);
+
+    /* Altura mínima completa */
+    min-height: 100vh;
+
+    /* Evita scroll horizontal */
+    overflow-x: hidden;
+}
+
+.background {
+
+    /* Fondo fijo */
+    position: fixed;
+
+    width: 100%;
+    height: 100%;
+
+    /* Color del fondo */
+    background: rgb(187, 217, 231);
+
+    /* Efecto blur */
+    filter: blur(120px);
+
+    /* Envía al fondo */
+    z-index: -1;
+}
+
+header {
+
+    text-align: center;
+
+    padding: 50px 20px 30px;
+}
+
+/* TÍTULO PRINCIPAL */
+
+header h1 {
+
+    color: #28292b;
+
+    font-size: 4rem;
+
+    margin-bottom: 10px;
+}
+
+
+/* TEXTO DEL HEADER */
+
+header p {
+
+    color: #28292b;
+
+    font-size: 1.2rem;
+}
+
+.grid {
+
+    width: 90%;
+
+    max-width: 1300px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(320px, 1fr));
+    /* Espacio entre tarjetas */
+    gap: 30px;
+
+    padding-bottom: 50px;
+}
+
+.card {
+
+    position: relative;
+
+    border-radius: 25px;
+
+    overflow: hidden;
+
+    height: 400px;
+
+    cursor: pointer;
+
+    /* Animación suave */
+    transition: 0.4s;
+
+    text-decoration: none;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.4);
+}
+
+
+.card:hover {
+
+    transform:
+        translateY(-10px)
+        scale(1.03);
+}
+
+.card img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+        background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.8),
+        rgba(0,0,0,0.2)
+    );
+
+    display: flex;
+
+    align-items: end;
+
+    padding: 30px;
+}
+
+.overlay h2 {
+
+    font-size: 2rem;
+
+    color: white;
+
+    letter-spacing: 2px;
+}
+
+
+/* ===================================== */
+/* TARJETAS DE ANIMALES */
+/* ===================================== */
+
+.animal-card {
+
+    background: rgba(255,255,255,0.08);
+
+    border: 1px solid rgba(255,255,255,0.1);
+
+    backdrop-filter: blur(15px);
+
+    border-radius: 25px;
+
+    overflow: hidden;
+
+    cursor: pointer;
+
+    position: relative;
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.3);
+
+    /*
+        Mejora efectos 3D
+    */
+    transform-style: preserve-3d;
+}
+
+.animal-card:hover {
+
+    transform:
+        translateY(-15px)
+        scale(1.03);
+
+    box-shadow:
+        0 20px 40px rgba(0,0,0,0.5);
+}
+
+
+/* ===================================== */
+/* IMAGEN DEL ANIMAL */
+/* ===================================== */
+
+.animal-card img {
+
+    width: 100%;
+
+    height: 320px;
+
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+}
+
+.animal-card:hover img {
+
+    transform: scale(1.08);
+}
+
+
+/* ===================================== */
+/* INFORMACIÓN DEL ANIMAL */
+/* ===================================== */
+
+.animal-info {
+
+    position: absolute;
+
+    bottom: 0;
+
+    width: 100%;
+
+    padding: 25px;
+
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.95),
+        rgba(0,0,0,0.2),
+        transparent
+    );
+
+    text-align: center;
+}
+
+
+/* TÍTULO DEL ANIMAL */
+
+.animal-info h2 {
+
+    font-size: 2rem;
+
+    font-weight: bold;
+
+    color: white;
+
+    letter-spacing: 1px;
+}
+/* BOTÓN REGRESAR */
+.btn-regresar {
+
+    display: inline-block;
+
+    margin-top: 20px;
+
+    background: rgba(84, 82, 82, 0.813);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.708);
+
+    padding: 12px 22px;
+
+    border-radius: 12px;
+
+    color: white;
+
+    text-decoration: none;
+
+    transition: 0.3s;
+
+    backdrop-filter: blur(10px);
+}
+
+.btn-regresar:hover {
+
+    background: rgba(0, 0, 0, 0.53);
+
+    transform: scale(1.05);
+}
+
+.modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0,0,0,0.8);
+
+    display: none;
+
+    justify-content: center;
+
+    align-items: center;
+
+    z-index: 1000;
+}
+
+.modal.active {
+
+    display: flex;
+}
+
+.modal-content {
+
+    width: 90%;
+
+    max-width: 550px;
+
+    background: rgba(96, 122, 181, 0.95);
+
+    border: 1px solid rgba(255,255,255,0.1);
+
+    backdrop-filter: blur(20px);
+
+    border-radius: 25px;
+
+    overflow: hidden;
+
+    animation: aparecer 0.3s ease;
+
+    position: relative;
+}
+
+
+.modal-content img {
+
+    width: 100%;
+
+    height: 320px;
+
+    object-fit: cover;
+}
+
+
+/* TÍTULO */
+
+.modal-content h2 {
+
+    padding: 20px 25px 10px;
+
+    font-size: 2rem;
+}
+
+
+/* DESCRIPCIÓN */
+
+.modal-content p {
+
+    padding: 0 25px 25px;
+
+    line-height: 1.7;
+
+    color: #cbd5e1;
+}
+
+
+/* BOTÓN CERRAR */
+
+#cerrar {
+
+    position: absolute;
+
+    top: 15px;
+
+    right: 20px;
+
+    font-size: 2rem;
+
+    cursor: pointer;
+
+    color: white;
+}
+/* ANIMACIÓN */
+
+@keyframes aparecer {
+
+    from {
+
+        transform: scale(0.7);
+
+        opacity: 0;
+    }
+
+    to {
+
+        transform: scale(1);
+
+        opacity: 1;
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 768px) {
+
+    /* Reduce tamaño del título */
+    header h1 {
+
+        font-size: 2.8rem;
+    }
+
+    /* Reduce altura de tarjetas */
+    .card {
+
+        height: 300px;
+    }
+}

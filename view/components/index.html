@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+    <!-- Permite usar caracteres especiales -->
+    <meta charset="UTF-8">
+
+    <!-- Hace que la página sea responsive -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Título que aparece en la pestaña -->
+    <title>Mundo Animal</title>
+
+    <!-- ARCHIVO CSS -->
+
+    <!-- Conecta el archivo de estilos -->
+    <link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body>
+    <div class="background"></div>
+    <header>
+
+        <!-- Título principal -->
+        <h1>🐾 Mundo Animal 🐾</h1>
+        <p>Explora diferentes tipos de animales</p>
+
+    </header>
+    <!--
+        grid:usa CSS Grid
+        para organizar las tarjetas
+    -->
+    <section class="grid">
+        <!--
+            Al dar click,
+            lleva a /animales/perros
+        -->
+        <a href="/animales/perros" class="card">
+
+            <!-- Imagen principal -->
+            <img
+                src="/static/images/perros.jpg"
+
+                <!-- Texto alternativo -->
+                alt="Imagen de perros"
+            >
+
+            <div class="overlay">
+
+                <!-- Texto mostrado -->
+                <h2>PERROS</h2>
+
+            </div>
+
+        </a>
+                <!-- TARJETA DE GATOS -->
+        <!-- ===================================== -->
+
+        <a href="/animales/gatos" class="card">
+
+            <img
+                src="/static/images/gatos.jpg"
+                alt="Imagen de gatos"
+            >
+
+            <div class="overlay">
+
+                <h2>GATOS</h2>
+
+            </div>
+
+        </a>
+        <!-- TARJETA DE CONEJOS -->
+        <a href="/animales/conejos" class="card">
+
+            <img
+                src="/static/images/conejos.jpg"
+                alt="Imagen de conejos"
+            >
+
+            <div class="overlay">
+
+                <h2>CONEJOS</h2>
+
+            </div>
+
+        </a>
+
+    </section>
+
+</body>
+
+</html>

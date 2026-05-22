@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Título dinámico -->
+    <title>{{ categoria }}</title>
+
+    <!-- Archivo CSS -->
+    <link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body>
+
+    <!-- Fondo decorativo -->
+    <div class="background"></div>
+
+    <header>
+
+        <!-- Categoría en mayúsculas -->
+        <h1>{{ categoria.upper() }}</h1>
+
+        <!-- Botón regresar -->
+        <a href="/" class="btn-regresar">
+            ← Regresar
+        </a>
+
+    </header>
+
+    <!-- Grid principal -->
+    <section class="grid">
+
+        <!--
+            Recorre todos los animales
+            enviados desde FastAPI
+        -->
+        {% for animal in animales %}
+
+        <!-- Tarjeta del animal -->
+        <div
+            class="animal-card"
+
+            
+            data-nombre="{{ animal.nombre }}"
+            data-descripcion="{{ animal.descripcion }}"
+            data-imagen="{{ animal.imagen }}"
+        >
+
+            <!-- Imagen del animal -->
+            <img src="{{ animal.imagen }}">
+            <div class="animal-info">
+                <!-- Nombre del animal -->
+                <h2>{{ animal.nombre }}</h2>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </section>
+    <div id="modal" class="modal">
+
+        <div class="modal-content">
+
+            <!-- Botón cerrar -->
+            <span id="cerrar">&times;</span>
+
+            <!-- Imagen dinámica -->
+            <img id="modal-img">
+
+            <!-- Título dinámico -->
+            <h2 id="modal-title"></h2>
+
+            <!-- Descripción dinámica -->
+            <p id="modal-description"></p>
+
+        </div>
+
+    </div>
+
+    <!-- Archivo JavaScript -->
+    <script src="/static/app.js"></script>
+
+</body>
+
+</html>
